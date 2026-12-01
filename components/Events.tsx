@@ -1,5 +1,5 @@
 import { wedding, type WeddingEvent } from "@/lib/wedding";
-import { dayKey, longDate, timeLabel } from "@/lib/format";
+import { dayKey, longDate, shortDate, timeLabel } from "@/lib/format";
 
 function Farman({ ev, side }: { ev: WeddingEvent; side: "left" | "right" }) {
   return (
@@ -11,7 +11,9 @@ function Farman({ ev, side }: { ev: WeddingEvent; side: "left" | "right" }) {
           <img className="farman-icon" src={ev.icon} alt="" aria-hidden="true" />
           <h3 className="farman-name">{ev.name}</h3>
           <div className="farman-rule" aria-hidden="true" />
-          <p className="farman-time">{timeLabel(ev)}</p>
+          <p className="farman-time">
+            {shortDate(ev.start)} · {timeLabel(ev)}
+          </p>
           {ev.venue && <p className="farman-venue">{ev.venue}</p>}
           {ev.note && <p className="farman-note">{ev.note}</p>}
           {ev.mapsLink && (
