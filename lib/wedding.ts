@@ -152,6 +152,8 @@ export const wedding = {
 
   /** Optional background music: put a file at public/music.m4a and set "/music.m4a" */
   music: "/music.m4a",
+  /** Seconds to skip at the start of the track (it opens with ~2.5s of silence) */
+  musicStart: 2.5,
 };
 
 export type Wedding = typeof wedding;

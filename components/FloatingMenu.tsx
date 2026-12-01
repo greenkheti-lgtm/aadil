@@ -22,6 +22,17 @@ export default function FloatingMenu() {
     if (!a) return;
     const onPlay = () => setPlaying(true);
     const onPause = () => setPlaying(false);
+    // Skip the silent intro of the track, on first play and on every loop
+    const skipIntro = () => {
+      if (a.currentTime < wedding.musicStart) a.currentTime = wedding.musicStart;
+    };
+    const onEnded = () => {
+      a.currentTime = wedding.musicStart;
+      a.play().catch(() => {});
+    };
+    a.addEventListener("loadedmetadata", skipIntro);
+    a.addEventListener("play", skipIntro);
+    a.addEventListener("ended", onEnded);
     a.addEventListener("play", onPlay);
     a.addEventListener("pause", onPause);
     // Music starts with the first tap of the intro (rope / lotus / skip), unless the guest muted it
@@ -32,6 +43,9 @@ export default function FloatingMenu() {
     };
     window.addEventListener("wedding:play-music", start);
     return () => {
+      a.removeEventListener("loadedmetadata", skipIntro);
+      a.removeEventListener("play", skipIntro);
+      a.removeEventListener("ended", onEnded);
       a.removeEventListener("play", onPlay);
       a.removeEventListener("pause", onPause);
       window.removeEventListener("wedding:play-music", start);
@@ -53,7 +67,7 @@ export default function FloatingMenu() {
 
   return (
     <nav className={`floating-menu ${open ? "open" : ""}`} aria-label="Navigation">
-      {wedding.music && <audio ref={audio} src={wedding.music} loop preload="auto" />}
+      {wedding.music && <audio ref={audio} src={wedding.music} preload="auto" />}
 
       <div className="menu-panel" role="dialog" aria-label="Site navigation" aria-hidden={!open}>
         <img className="menu-bg" src="/assets/menu-background.webp" alt="" aria-hidden="true" />
