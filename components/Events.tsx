@@ -44,7 +44,6 @@ export default function Events() {
       <div className="evt-jhoomer" aria-hidden="true">
         <img src="/assets/shr-mot-jhoomer-hanging.webp" alt="" />
       </div>
-      <img className="evt-leaf" src="/assets/banaleaf.webp" alt="" aria-hidden="true" />
 
       <header className="section-head reveal">
         <p className="eyebrow script">Insha Allah</p>

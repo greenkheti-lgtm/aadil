@@ -369,7 +369,6 @@ button { font: inherit; cursor: pointer; }
 .evt-jhoomer img { filter: drop-shadow(0 0 24px rgba(255, 190, 120, 0.55)); }
 @keyframes pendulum { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
 .events .corner { opacity: 0.85; }
-.evt-leaf { position: absolute; left: -40px; top: 30%; width: 120px; opacity: 0.35; pointer-events: none; }
 
 .journey { position: relative; z-index: 2; max-width: 820px; margin: 0 auto; }
 .journey-vine { position: absolute; left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%); opacity: 0.5; display: none; }
