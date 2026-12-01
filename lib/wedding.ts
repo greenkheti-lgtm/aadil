@@ -80,7 +80,7 @@ export const wedding = {
       venue: "Hotel Ramada, Gagwana, Ajmer Road, Ajmer",
       mapsLink: maps("Hotel Ramada Gagwana Ajmer Road Ajmer"),
       note: "Two hearts, one promise — Insha Allah, for a lifetime.",
-      icon: "/assets/evt-ico-shaadi.webp",
+      icon: "/assets/evt-ico-nikah-couple.webp",
       main: true,
     },
     {
@@ -150,8 +150,8 @@ export const wedding = {
       "Assalamu Alaikum! Insha Allah, I'll be there to celebrate the Nikah of Adil & Azrah. 🌙",
   },
 
-  /** Optional background music: put a file at public/music.mp3 and set "/music.mp3" */
-  music: "/music.mp3",
+  /** Optional background music: put a file at public/music.m4a and set "/music.m4a" */
+  music: "/music.m4a",
 };
 
 export type Wedding = typeof wedding;
